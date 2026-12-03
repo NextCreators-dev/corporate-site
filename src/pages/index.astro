@@ -27,7 +27,7 @@ const businesses = [
   { name: "ノーコードゲームプラットフォーム開発事業", href: "#nologic", go: "NoLogic について" },
   { name: "ゲーム開発・イベント運営受託事業", href: "#services", go: "ご依頼と料金の目安" },
   { name: "クリエイターコミュニティ運営事業", href: "#vision", go: "NextCreators について" },
-  { name: "AI研修・導入支援事業", href: "/services/#ai-training", go: "AI 研修について" },
+  { name: "AI研修・導入支援事業", href: "/services/workflow/", go: "業務フロー改善と AI 研修について" },
 ];
 
 const nologicUrl =
@@ -72,12 +72,13 @@ const routes = [
     cta: "top_route_business",
   },
   {
-    title: "AI 研修・導入支援",
-    who: "保育・療育の事業所など、現場で AI を使い始めたい方へ",
-    body: "現場の業務に合わせた生成 AI の使い方の研修と、使い続けるための導入支援を行います。",
-    price: "研修は内容を伺ってお見積り、導入支援は月5万円〜",
+    // 金額は /services/workflow/ と揃える（2026-11・代表 11/30。公開前に代表が幅を確かめる）
+    title: "業務フロー改善・AI 導入研修",
+    who: "業務の流れを見直したい企業・団体、福祉や保育・療育の事業所の方へ",
+    body: "業務の流れの診断から、Notion や Google Workspace での自動化、定着までを一式で受けます。1回の AI 導入研修から始められます。",
+    price: "研修は1回 5万〜10万円、業務フロー改善の実施は15万〜30万円",
     term: "",
-    href: "/services/#ai-training",
+    href: "/services/workflow/",
     cta: "top_route_ai",
   },
   {
@@ -103,7 +104,7 @@ const latestNews = newsItems.slice(0, 3);
 
 <Layout
   title="株式会社クリエイターのうえきばち | ゲームの受託開発とゲーム制作基盤 NoLogic"
-  description="株式会社クリエイターのうえきばちは、Unity でのゲーム開発と、自社のゲーム制作基盤 NoLogic を使ったブラウザゲームの制作を受けています。作品の告知に使うミニゲーム、研修のゲーム、保育・療育向けの AI 研修もご相談いただけます。"
+  description="株式会社クリエイターのうえきばちは、Unity でのゲーム開発と、自社のゲーム制作基盤 NoLogic を使ったブラウザゲームの制作を受けています。作品の告知に使うミニゲーム、研修のゲーム、業務フロー改善と AI 導入研修もご相談いただけます。"
   preloadMincho={true}
 >
   <Navigation current="home" />

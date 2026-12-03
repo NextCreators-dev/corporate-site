@@ -6,7 +6,8 @@ export const CONTACT_CATEGORIES = [
   { value: "game-promo", label: "販促・イベント用のミニゲーム" },
   { value: "unity", label: "Unity でのゲーム開発" },
   { value: "business-game", label: "社内研修・理念浸透のゲーム" },
-  { value: "ai-training", label: "AI研修・導入支援" },
+  // 表示名だけを 2026-11 に変えた。value は Supabase の contacts に残る値なので変えない
+  { value: "ai-training", label: "業務フロー改善・AI研修" },
   { value: "partnership", label: "制作パートナー・協業のご相談" },
   { value: "creative", label: "イラスト・映像・音楽の制作" },
   { value: "other", label: "その他のご相談" },
