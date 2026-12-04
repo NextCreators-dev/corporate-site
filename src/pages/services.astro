@@ -1,11 +1,11 @@
 ---
-// 受託のサービスページ（TechPlant Studio）。2026-10 改修（経営ポータルの決定 0087）
+// 受託のサービスページ（/services/）。2026-10 改修（経営ポータルの決定 0087）、2026-11 に /techplantstudio/ から移した（決定 0097）
 // 読み手は、代表からの連絡やトップページから来た企業の担当者。
 //   B: Unity でゲームを作りたい企業 → #unity
 //   C: 広告代理店・Web制作会社・イベント制作会社 → #minigame と #partner
-//   D: 保育・療育の事業者 → #ai-training
+//   D: 業務の流れを見直したい企業・団体、保育・療育の事業者 → #ai-training（詳しくは /services/workflow/）
 //   F: イベントを外に頼みたい企業・団体 → #event
-//   A: 版権・IP をお持ちの企業 → /techplantstudio/ip-minigame/ へ送る
+//   A: 版権・IP をお持ちの企業 → /services/ip-minigame/ へ送る
 // 自分の用件・料金の目安・期間・体制・進め方を確かめ、フォームか日程調整で相談してもらう。
 import Layout from "@layouts/Layout.astro";
 import Navigation from "@components/Navigation.astro";
@@ -25,9 +25,10 @@ import {
 const pageTitle =
   "ゲーム制作の受託（Unity・ブラウザのミニゲーム）とAI研修 | 株式会社クリエイターのうえきばち";
 const pageDescription =
-  "株式会社クリエイターのうえきばちの受託制作（TechPlant Studio）。Unity でのゲーム開発は50万円から、自社のゲーム制作基盤 NoLogic を使うブラウザのミニゲームは20万円から（税別）。保育・療育の現場向けの AI 研修と導入支援も行っています。";
+  "株式会社クリエイターのうえきばちの受託制作。Unity でのゲーム開発は50万円から、自社のゲーム制作基盤 NoLogic を使うブラウザのミニゲームは20万円から（税別）。業務フロー改善と AI 導入研修もお受けしています。";
 
-const IP_PAGE = "/techplantstudio/ip-minigame/";
+const IP_PAGE = "/services/ip-minigame/";
+const WORKFLOW_PAGE = "/services/workflow/";
 const BUSINESS_GAME_PAGE = "/business-game/";
 
 const scheduleAttrs = IS_EXTERNAL_SCHEDULE_URL
@@ -39,7 +40,8 @@ const scheduleAttrs = IS_EXTERNAL_SCHEDULE_URL
 const heroPrices = [
   { href: "#unity", label: "Unity でのゲーム開発", price: "50万円〜" },
   { href: "#minigame", label: "ブラウザのミニゲーム", price: "20万円〜" },
-  { href: "#ai-training", label: "AI研修・導入支援", price: "研修は1回ごとにお見積り" },
+  // 金額は /services/workflow/ と揃える（2026-11・代表 11/30。公開前に代表が幅を確かめる）
+  { href: "#ai-training", label: "業務フロー改善・AI導入研修", price: "研修は1回 5万〜10万円" },
   { href: "#event", label: "イベントの企画・運営", price: "15万円〜" },
 ];
 
@@ -114,31 +116,33 @@ const services: Service[] = [
     ],
   },
   {
+    // 2026-11 に「AI研修・導入支援（保育・療育の現場向け）」から組み替えた（代表 11/30）。
+    // 自動化の実装だけを売らず、業務の流れの見直しから定着までを一式で受ける。研修はその入口。
+    // 内容と金額の正は /services/workflow/。ここは要点だけを書き、金額を必ず揃える。
+    // id は外からのリンクが残っているので ai-training のままにする
     id: "ai-training",
-    kicker: "AI研修・導入支援",
-    title: "AI研修・導入支援（保育・療育の現場向け）",
+    kicker: "業務フロー改善・AI導入研修",
+    title: "業務フロー改善とAI導入研修",
     summary:
-      "保育園や児童発達支援の事業所など、保育・療育の現場向けから始めています。職員の方が日々の業務で生成AIを使えるようになるための研修と、使い始めたあとの支援です。",
+      "業務の流れの診断から、改善の設計、自動化の実装、定着の支援までを一式でお受けします。1回で完結する AI 導入研修から始められます。",
     rows: [
       {
         label: "向いているご相談",
-        html: "業務に生成AIを使いたいが、何から始めればよいか分からない。<br />職員によって使い方がばらばらで、決まりが無い。",
+        html: "紙や Excel、いくつものツールに分かれた業務をまとめ直したい。<br />自動化を部分的に作ったが、全体の手間が減っていない。<br />業務に生成AIを使いたいが、何から始めればよいか分からない。",
       },
       {
-        label: "研修で扱うこと",
-        html: "事前に現場の業務と困りごとを伺い、その業務を題材にして、職員の方が実際に生成AIを使ってみます。あわせて、入力してよい情報の線引きなど、園や事業所で使うときの決まりを一緒に作ります。",
+        label: "こちらでやること",
+        html: "業務フロー改善は、いまの流れの診断、変えたあとの流れの設計、Notion や Google Workspace、GAS での実装、使い始めてからの定着支援までを行います。AI 導入研修は、現場の業務を題材に、参加される方が実際に生成AIを使ってみる1回完結の研修です。",
       },
       {
-        label: "導入支援",
-        html: "研修のあと、どの業務で使うかを決め、月ごとに使い方を見直します。",
-      },
-      {
+        // TODO(公開前): 料金の幅と税別の表記を代表が確かめる（/services/workflow/ の冒頭の A）
         label: "料金の目安",
-        html: '研修は1回ごとにお見積りします。導入支援は<span class="num font-bold text-[var(--ink)]">月5万円〜</span>（税別）です。',
+        html: 'AI 導入研修は<span class="num font-bold text-[var(--ink)]">1回 5万〜10万円</span>、業務フロー改善の実施は<span class="num font-bold text-[var(--ink)]">15万〜30万円</span>、月額の伴走支援は<span class="num font-bold text-[var(--ink)]">月3万〜5万円</span>（いずれも税別）。',
       },
       {
+        // TODO(公開前): 施設の名称は出さない。地域と業種の書き方を代表が確かめる（同 B）
         label: "関連する実績",
-        html: '児童発達支援・放課後等デイサービス向けのアプリ（Comorevi）を共同で開発しています。保育園の業務システムの開発もお受けしています。<a class="link" href="#works">実績を見る</a>',
+        html: "大阪府の保育・療育施設で、約2年にわたり、日報と療育記録の作成や請求情報の整理の自動化、勤怠システムの開発、管理者・幹部向けの AI 研修、保守運用を担当してきました。",
       },
     ],
   },
@@ -208,17 +212,25 @@ const pricingRows: PriceRow[] = [
     duration: "最短1週間",
     note: `NoLogic のテンプレートを使うプランの料金です。<a class="link" href="${BUSINESS_GAME_PAGE}">社内研修のゲームのページ</a>`,
   },
+  // ここから3行の金額は /services/workflow/ と揃える（2026-11・代表 11/30。公開前に代表が幅を確かめる）。
+  // 同ページの「LP・小規模開発」は、一般の Web 制作を外した決定 0087 があるので、この表には足していない
   {
-    name: "AI研修",
-    price: "1回ごとにお見積り",
-    duration: "内容を伺ってから",
-    note: '保育・療育の現場向け。<a class="link" href="#ai-training">内容</a>',
+    name: "AI導入研修",
+    price: "1回 5万〜10万円",
+    duration: "1回で完結",
+    note: `企業・団体向け。現場の業務を題材にします。<a class="link" href="${WORKFLOW_PAGE}#training">内容</a>`,
   },
   {
-    name: "AI導入支援",
-    price: "月5万円〜",
+    name: "業務フロー改善パッケージ（実施）",
+    price: "15万〜30万円",
+    duration: "内容を伺ってから",
+    note: `診断、改善設計、自動化の実装、定着支援までの一式。<a class="link" href="${WORKFLOW_PAGE}#package">内容</a>`,
+  },
+  {
+    name: "業務フロー改善パッケージ（月額の伴走支援）",
+    price: "月3万〜5万円",
     duration: "月ごと",
-    note: "研修のあと、業務での使い方を月ごとに見直します。",
+    note: "実施のあと、スクリプトの作成やテストと、運用の方法や決まりのご相談を月ごとにお受けします。",
   },
   {
     name: "イベント企画・運営（ワークショップ、ハッカソン、交流会など）",
@@ -328,7 +340,7 @@ const jsonLd = [
   faqSchema(faqs),
   breadcrumbSchema([
     { name: "ホーム", url: `${SITE.url}/` },
-    { name: "ゲーム制作のご相談", url: `${SITE.url}/techplantstudio/` },
+    { name: "ゲーム制作のご相談", url: `${SITE.url}/services/` },
   ]),
 ];
 ---
@@ -341,10 +353,10 @@ const jsonLd = [
     <section class="band" data-section="hero">
       <div class="shell grid gap-12 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
-          <p class="kicker">受託制作 TechPlant Studio</p>
+          <p class="kicker">受託制作</p>
           <h1 class="h1 mt-3"><span class="inline-block">ゲーム開発と</span><span class="inline-block">AI導入支援の伴走が</span><span class="inline-block">得意領域です</span></h1>
           <p class="lead mt-6 measure">
-            株式会社クリエイターのうえきばちの受託制作です。ミニゲームは、自社のゲーム制作基盤 NoLogic を使って作ります。保育・療育の現場向けの AI 研修と導入支援、イベントの企画・運営も行っています。
+            株式会社クリエイターのうえきばちの受託制作です。ミニゲームは、自社のゲーム制作基盤 NoLogic を使って作ります。業務フロー改善と AI 導入研修、イベントの企画・運営も行っています。
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#contact" class="btn" data-cta-location="hero">相談する</a>
@@ -428,6 +440,12 @@ const jsonLd = [
                     <p class="body mt-6">
                       版権・IP をお持ちの企業さま向けに、監修の進め方まで書いたご案内があります。
                       <a href={IP_PAGE} class="link" data-cta-location="minigame_ip">IP のミニゲーム制作のご案内</a>
+                    </p>
+                  )}
+                  {s.id === "ai-training" && (
+                    <p class="body mt-6">
+                      メニューごとの内容と進み方は、専用のご案内にまとめています。
+                      <a href={WORKFLOW_PAGE} class="link" data-cta-location="ai_training_workflow">業務フロー改善と AI 導入研修のご案内</a>
                     </p>
                   )}
                 </div>

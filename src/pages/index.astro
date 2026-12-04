@@ -27,7 +27,7 @@ const businesses = [
   { name: "ノーコードゲームプラットフォーム開発事業", href: "#nologic", go: "NoLogic について" },
   { name: "ゲーム開発・イベント運営受託事業", href: "#services", go: "ご依頼と料金の目安" },
   { name: "クリエイターコミュニティ運営事業", href: "#vision", go: "NextCreators について" },
-  { name: "AI研修・導入支援事業", href: "/techplantstudio/#ai-training", go: "AI 研修について" },
+  { name: "AI研修・導入支援事業", href: "/services/workflow/", go: "業務フロー改善と AI 研修について" },
 ];
 
 const nologicUrl =
@@ -41,7 +41,7 @@ const routes = [
     body: "作品のキャラクターで遊べるブラウザゲームを作ります。URL と QR コードで配れて、監修の工程を最初の予定に組み込みます。",
     price: "内容を伺ってお見積り",
     term: "早ければ2週間",
-    href: "/techplantstudio/ip-minigame/",
+    href: "/services/ip-minigame/",
     cta: "top_route_ip",
   },
   {
@@ -50,7 +50,7 @@ const routes = [
     body: "企画や仕様の整理から、実装、QA まで受けます。動く試作から始めて、触りながら仕様を固めることもできます。",
     price: "50万円〜",
     term: "1〜4か月",
-    href: "/techplantstudio/#unity",
+    href: "/services/#unity",
     cta: "top_route_unity",
   },
   {
@@ -59,7 +59,7 @@ const routes = [
     body: "クライアント案件のゲームの部分をお受けします。ゲーム単体のほか、広告ページや企画と組み合わせた制作もできます。",
     price: "20万円〜（広告ページや企画とあわせて50万〜100万円）",
     term: "早ければ2週間",
-    href: "/techplantstudio/#minigame",
+    href: "/services/#minigame",
     cta: "top_route_minigame",
   },
   {
@@ -72,12 +72,13 @@ const routes = [
     cta: "top_route_business",
   },
   {
-    title: "AI 研修・導入支援",
-    who: "保育・療育の事業所など、現場で AI を使い始めたい方へ",
-    body: "現場の業務に合わせた生成 AI の使い方の研修と、使い続けるための導入支援を行います。",
-    price: "研修は内容を伺ってお見積り、導入支援は月5万円〜",
+    // 金額は /services/workflow/ と揃える（2026-11・代表 11/30。公開前に代表が幅を確かめる）
+    title: "業務フロー改善・AI 導入研修",
+    who: "業務の流れを見直したい企業・団体、福祉や保育・療育の事業所の方へ",
+    body: "業務の流れの診断から、Notion や Google Workspace での自動化、定着までを一式で受けます。1回の AI 導入研修から始められます。",
+    price: "研修は1回 5万〜10万円、業務フロー改善の実施は15万〜30万円",
     term: "",
-    href: "/techplantstudio/#ai-training",
+    href: "/services/workflow/",
     cta: "top_route_ai",
   },
   {
@@ -86,7 +87,7 @@ const routes = [
     body: "企画から撮影・音響、当日の運営まで、すべて自社で対応します。オンラインでもオフラインでも開けます。最大で120名ほどのオフラインイベントを運営しました。",
     price: "15万円〜",
     term: "",
-    href: "/techplantstudio/#event",
+    href: "/services/#event",
     cta: "top_route_event",
   },
 ];
@@ -103,7 +104,7 @@ const latestNews = newsItems.slice(0, 3);
 
 <Layout
   title="株式会社クリエイターのうえきばち | ゲームの受託開発とゲーム制作基盤 NoLogic"
-  description="株式会社クリエイターのうえきばちは、Unity でのゲーム開発と、自社のゲーム制作基盤 NoLogic を使ったブラウザゲームの制作を受けています。作品の告知に使うミニゲーム、研修のゲーム、保育・療育向けの AI 研修もご相談いただけます。"
+  description="株式会社クリエイターのうえきばちは、Unity でのゲーム開発と、自社のゲーム制作基盤 NoLogic を使ったブラウザゲームの制作を受けています。作品の告知に使うミニゲーム、研修のゲーム、業務フロー改善と AI 導入研修もご相談いただけます。"
   preloadMincho={true}
 >
   <Navigation current="home" />
@@ -328,7 +329,7 @@ const latestNews = newsItems.slice(0, 3);
             <h2 class="h2 mt-2">企画、イラスト、音楽、開発の担当が社内にいます</h2>
           </div>
           <p class="body lg:col-span-5">
-            ご相談の窓口は代表の山縣です。各担当の経歴は<a href="/techplantstudio/#team" class="link">受託のページ</a>に載せています。
+            ご相談の窓口は代表の山縣です。各担当の経歴は<a href="/services/#team" class="link">受託のページ</a>に載せています。
           </p>
         </div>
         <ul class="roster mt-10">
@@ -460,7 +461,7 @@ const latestNews = newsItems.slice(0, 3);
                   クリエイターコミュニティ「NextCreators」の運営
                 </td>
               </tr>
-              <tr><th scope="row">お問い合わせ</th><td><a href="/techplantstudio/#contact" class="link">お問い合わせフォーム</a></td></tr>
+              <tr><th scope="row">お問い合わせ</th><td><a href="/services/#contact" class="link">お問い合わせフォーム</a></td></tr>
             </tbody>
           </table>
         </div>
